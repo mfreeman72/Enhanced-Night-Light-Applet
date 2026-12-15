@@ -1,4 +1,8 @@
 {
+  "_licenseNotice": {
+    "type": "generic",
+    "default": "Based on QRedshift (Copyright 2019 Raphael Quintão, Apache License 2.0). This file was changed for Enhanced Night Light. See NOTICE.txt."
+  },
   "layout": {
     "type": "layout",
     "pages": ["panel-options", "panel-location", "panel-shortcuts"],
@@ -303,7 +307,7 @@
   },
   "textInfo": {
     "type": "label",
-    "description": "Enhanced Night Light is a fork of QRedshift by raphaelquintao. It controls Cinnamon Night Light instead of Redshift."
+    "description": "Enhanced Night Light is a fork of QRedshift by Raphael Quintão (2019), licensed under the Apache License 2.0. It controls Cinnamon Night Light instead of Redshift."
   },
 
   "nightLightSynced": {

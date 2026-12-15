@@ -1,6 +1,6 @@
 # Enhanced Night Light
 
-Enhanced Night Light is a Cinnamon applet forked from QRedshift by raphaelquintao. It controls Cinnamon's built-in Night Light instead of Redshift.
+Enhanced Night Light is a Cinnamon applet forked from [QRedshift Cinnamon](https://github.com/raphaelquintao/QRedshiftCinnamon) by Raphael Quintão (raphaelquintao). It controls Cinnamon's built-in Night Light instead of Redshift.
 
 ## Installation
 
@@ -37,6 +37,19 @@ You can turn off **Remote Location** and enter latitude and longitude manually. 
 - Brightness is available only when Cinnamon can control the screen backlight.
 - Automatic sunrise and sunset times use the system time zone, the same as Cinnamon Night Light.
 
-## License
+## License and attribution
 
-Apache License 2.0. The license text is in `files/enhanced-night-light@mfreeman72/LICENSE.txt`. Based on QRedshift by raphaelquintao.
+Enhanced Night Light is licensed under the Apache License, Version 2.0. The license text is in `LICENSE.txt` at the project root and in `files/enhanced-night-light@mfreeman72/LICENSE.txt`.
+
+This project is a fork of [QRedshift Cinnamon](https://github.com/raphaelquintao/QRedshiftCinnamon) by Raphael Quintão, Copyright 2019 Raphael Quintão, also licensed under the Apache License, Version 2.0. The original license text is kept unchanged in `LICENSE.txt`.
+
+Changes from QRedshift include:
+
+- Control Cinnamon's built-in Night Light instead of Redshift.
+- Control screen brightness through Cinnamon's screen brightness D-Bus service.
+- Remove gamma support because Cinnamon Night Light cannot change gamma.
+- Add new settings, icons, schedule logic, and translations for Enhanced Night Light.
+
+Modified QRedshift files have a notice at the top of the file. See `NOTICE.txt` for details on the changes and attribution.
+
+The sunrise and sunset calculation uses the public-domain NOAA Solar Calculator formulas. The applet icons are original artwork for this project.

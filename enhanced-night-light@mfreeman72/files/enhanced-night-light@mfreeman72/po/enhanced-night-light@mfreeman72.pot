@@ -1,6 +1,6 @@
 # ENHANCED NIGHT LIGHT
 # This file is put in the public domain.
-# mfreeman72, 2016
+# mfreeman72, 2026
 #
 #, fuzzy
 msgid ""
@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: enhanced-night-light@mfreeman72 1.0.0\n"
 "Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-applets/"
 "issues\n"
-"POT-Creation-Date: 2026-12-15 12:31-0800\n"
+"POT-Creation-Date: 2026-12-15 12:50-0800\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -17,99 +17,99 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#. applet.js:129
+#. applet.js:150
 msgid "Reload Applet"
 msgstr ""
 
-#. applet.js:516 applet.js:523
+#. applet.js:537 applet.js:544
 msgid "Could not update location"
 msgstr ""
 
-#. applet.js:530
+#. applet.js:551
 msgid "Transition to day"
 msgstr ""
 
-#. applet.js:531
+#. applet.js:552
 msgid "Transition to night"
 msgstr ""
 
-#. applet.js:532
+#. applet.js:553
 msgid "Night"
 msgstr ""
 
-#. applet.js:533
+#. applet.js:554
 msgid "Day"
 msgstr ""
 
-#. applet.js:534 applet.js:896
+#. applet.js:555 applet.js:917
 msgid "Always"
 msgstr ""
 
 #. settings-schema.json->enabled->description
-#. applet.js:567
+#. applet.js:588
 msgid "Enabled"
 msgstr ""
 
-#. applet.js:574 applet.js:606
+#. applet.js:595 applet.js:627
 msgid "Temp:"
 msgstr ""
 
-#. applet.js:585 applet.js:617
+#. applet.js:606 applet.js:638
 msgid "Bright:"
 msgstr ""
 
-#. applet.js:593
+#. applet.js:614
 msgid "Brightness is not available on this device"
 msgstr ""
 
 #. settings-schema.json->enabledNight->description
-#. applet.js:599
+#. applet.js:620
 msgid "Night Enabled"
 msgstr ""
 
 #. settings-schema.json->iconLabel->description
-#. applet.js:647
+#. applet.js:668
 msgid "Show Label"
 msgstr ""
 
-#. applet.js:878 applet.js:892
+#. applet.js:899 applet.js:913
 msgid "Unavailable"
 msgstr ""
 
-#. applet.js:887
+#. applet.js:908
 msgid "On"
 msgstr ""
 
-#. applet.js:887
+#. applet.js:908
 msgid "Off"
 msgstr ""
 
-#. applet.js:902
+#. applet.js:923
 #, javascript-format
 msgid "Day Temperature: %dK"
 msgstr ""
 
-#. applet.js:904
+#. applet.js:925
 #, javascript-format
 msgid "Day Brightness: %d%%"
 msgstr ""
 
-#. applet.js:906
+#. applet.js:927
 #, javascript-format
 msgid "Night Temperature: %dK"
 msgstr ""
 
-#. applet.js:908
+#. applet.js:929
 #, javascript-format
 msgid "Night Brightness: %d%%"
 msgstr ""
 
-#. applet.js:911
+#. applet.js:932
 #, javascript-format
 msgid "Temperature: %dK"
 msgstr ""
 
-#. applet.js:913
+#. applet.js:934
 #, javascript-format
 msgid "Brightness: %d%%"
 msgstr ""
@@ -319,6 +319,7 @@ msgstr ""
 
 #. settings-schema.json->textInfo->description
 msgid ""
-"Enhanced Night Light is a fork of QRedshift by raphaelquintao. It controls "
-"Cinnamon Night Light instead of Redshift."
+"Enhanced Night Light is a fork of QRedshift by Raphael Quintão (2019), "
+"licensed under the Apache License 2.0. It controls Cinnamon Night Light "
+"instead of Redshift."
 msgstr ""
