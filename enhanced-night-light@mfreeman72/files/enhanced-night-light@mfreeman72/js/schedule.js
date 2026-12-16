@@ -43,7 +43,6 @@ function fracToHMS(frac) {
     let totalMinutes = Math.round(f * 60) % 1440;
     let h = Math.floor(totalMinutes / 60);
     let m = totalMinutes % 60;
-    if (h === 24) h = 0;
     return { h: h, m: m, s: 0 };
 }
 
@@ -150,8 +149,7 @@ function checkPeriod(now, start, end, transitionDuration, smoothTransition) {
         let fraction = durationMs > 0 ?
             (now.getTime() - reference.getTime()) / durationMs : (night ? 0 : 1);
         percent = 1 - fraction;
-        if (percent > 1.0) percent = 0;
-        else if (percent < 0) percent = 0;
+        if (percent > 1.0 || percent < 0) percent = 0;
 
         if (night) {
             period = (percent > 0 && percent < 1) ? 'transition_to_night' : 'night';

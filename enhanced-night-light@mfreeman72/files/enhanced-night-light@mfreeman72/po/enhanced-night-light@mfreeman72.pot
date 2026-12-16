@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: enhanced-night-light@mfreeman72 1.0.0\n"
 "Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-applets/"
 "issues\n"
-"POT-Creation-Date: 2026-12-15 12:50-0800\n"
+"POT-Creation-Date: 2026-12-16 07:14-0800\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -17,99 +17,99 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#. applet.js:150
+#. applet.js:110
 msgid "Reload Applet"
 msgstr ""
 
-#. applet.js:537 applet.js:544
+#. applet.js:445 applet.js:452
 msgid "Could not update location"
 msgstr ""
 
-#. applet.js:551
+#. applet.js:459
 msgid "Transition to day"
 msgstr ""
 
-#. applet.js:552
+#. applet.js:460
 msgid "Transition to night"
 msgstr ""
 
-#. applet.js:553
+#. applet.js:461
 msgid "Night"
 msgstr ""
 
-#. applet.js:554
+#. applet.js:462
 msgid "Day"
 msgstr ""
 
-#. applet.js:555 applet.js:917
+#. applet.js:463 applet.js:837
 msgid "Always"
 msgstr ""
 
 #. settings-schema.json->enabled->description
-#. applet.js:588
+#. applet.js:499
 msgid "Enabled"
 msgstr ""
 
-#. applet.js:595 applet.js:627
+#. applet.js:506 applet.js:538
 msgid "Temp:"
 msgstr ""
 
-#. applet.js:606 applet.js:638
+#. applet.js:517 applet.js:549
 msgid "Bright:"
 msgstr ""
 
-#. applet.js:614
+#. applet.js:525
 msgid "Brightness is not available on this device"
 msgstr ""
 
 #. settings-schema.json->enabledNight->description
-#. applet.js:620
+#. applet.js:531
 msgid "Night Enabled"
 msgstr ""
 
 #. settings-schema.json->iconLabel->description
-#. applet.js:668
+#. applet.js:579
 msgid "Show Label"
 msgstr ""
 
-#. applet.js:899 applet.js:913
+#. applet.js:819 applet.js:833
 msgid "Unavailable"
 msgstr ""
 
-#. applet.js:908
+#. applet.js:828
 msgid "On"
 msgstr ""
 
-#. applet.js:908
+#. applet.js:828
 msgid "Off"
 msgstr ""
 
-#. applet.js:923
+#. applet.js:843
 #, javascript-format
 msgid "Day Temperature: %dK"
 msgstr ""
 
-#. applet.js:925
+#. applet.js:845
 #, javascript-format
 msgid "Day Brightness: %d%%"
 msgstr ""
 
-#. applet.js:927
+#. applet.js:847
 #, javascript-format
 msgid "Night Temperature: %dK"
 msgstr ""
 
-#. applet.js:929
+#. applet.js:849
 #, javascript-format
 msgid "Night Brightness: %d%%"
 msgstr ""
 
-#. applet.js:932
+#. applet.js:852
 #, javascript-format
 msgid "Temperature: %dK"
 msgstr ""
 
-#. applet.js:934
+#. applet.js:854
 #, javascript-format
 msgid "Brightness: %d%%"
 msgstr ""

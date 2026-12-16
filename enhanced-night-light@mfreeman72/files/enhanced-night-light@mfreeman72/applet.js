@@ -70,47 +70,7 @@ class EnhancedNightLight extends Applet.TextIconApplet {
         super(orientation, panel_height, instance_id);
         this.metadata = metadata;
 
-        this.opt = {
-            enabled: false,
-            enableAtStartup: false,
-            autoUpdate: true,
-            autoUpdateInterval: 5,
-            labelScrollAction: 'disabled',
-            iconLabel: true,
-            symbolicIcon: false,
-
-            keyToggle: '',
-            keyBrightnessUp: '',
-            keyBrightnessDown: '',
-            keyTempUp: '',
-            keyTempDown: '',
-
-            dayTemp: 6500,
-            dayBrightness: 100,
-
-            enabledNight: false,
-            manualNightTime: true,
-            smoothTransition: true,
-            transitionDuration: 10,
-            nightStart: { h: 20, m: 0, s: 0 },
-            nightEnd: { h: 6, m: 0, s: 0 },
-            nightTemp: 3500,
-            nightBrightness: 100,
-
-            locationRemote: true,
-            locationLatitude: '0',
-            locationLongitude: '0',
-
-            nightLightSynced: false,
-            brightnessInitialized: false,
-
-            period: '-'
-        };
-
-        this.time = {
-            nightStart: { h: 20, m: 0, s: 0 },
-            nightEnd: { h: 6, m: 0, s: 0 }
-        };
+        this.opt = { period: '-' };
 
         this.timeout = undefined;
         this._removed = false;
@@ -124,7 +84,7 @@ class EnhancedNightLight extends Applet.TextIconApplet {
 
         this.nightLightAvailable = false;
         this.colorSettings = null;
-        this._colorSignalIds = [];
+        this._colorSignalId = null;
 
         this.brightnessAvailable = false;
         this._brightnessLastApplied = null;
@@ -192,36 +152,12 @@ class EnhancedNightLight extends Applet.TextIconApplet {
         this.settings.bind('nightTemp', 'nightTemp', this.onSettChange.bind(this));
         this.settings.bind('nightBrightness', 'nightBrightness', this.onSettChange.bind(this));
 
-        this.settings.bind('nightTimeStart', 'nightStart', (value) => {
-            if (!this.opt.nightStart) return;
-            if (this.opt.nightStart.h !== this.time.nightStart.h ||
-                this.opt.nightStart.m !== this.time.nightStart.m ||
-                (this.opt.nightStart.s || 0) !== (this.time.nightStart.s || 0)) {
-                this.time.nightStart = {
-                    h: this.opt.nightStart.h,
-                    m: this.opt.nightStart.m,
-                    s: this.opt.nightStart.s || 0
-                };
-                this.doUpdate();
-            }
-        });
-        this.settings.bind('nightTimeEnd', 'nightEnd', (value) => {
-            if (!this.opt.nightEnd) return;
-            if (this.opt.nightEnd.h !== this.time.nightEnd.h ||
-                this.opt.nightEnd.m !== this.time.nightEnd.m ||
-                (this.opt.nightEnd.s || 0) !== (this.time.nightEnd.s || 0)) {
-                this.time.nightEnd = {
-                    h: this.opt.nightEnd.h,
-                    m: this.opt.nightEnd.m,
-                    s: this.opt.nightEnd.s || 0
-                };
-                this.doUpdate();
-            }
-        });
+        this.settings.bind('nightTimeStart', 'nightStart', this.doUpdate.bind(this));
+        this.settings.bind('nightTimeEnd', 'nightEnd', this.doUpdate.bind(this));
 
         this.settings.bind('locationRemote', 'locationRemote');
-        this.settings.bind('locationLatitude', 'locationLatitude', this.onSettChange.bind(this));
-        this.settings.bind('locationLongitude', 'locationLongitude', this.onSettChange.bind(this));
+        this.settings.bind('locationLatitude', 'locationLatitude', this.onLocationChanged.bind(this));
+        this.settings.bind('locationLongitude', 'locationLongitude', this.onLocationChanged.bind(this));
 
         this.settings.bind('keyToggle', 'keyToggle', this.onKeyChanged.bind(this));
         this.settings.bind('keyBrightnessUp', 'keyBrightnessUp', this.onKeyChanged.bind(this));
@@ -231,21 +167,6 @@ class EnhancedNightLight extends Applet.TextIconApplet {
 
         this.settings.bind('nightLightSynced', 'nightLightSynced');
         this.settings.bind('brightnessInitialized', 'brightnessInitialized');
-
-        if (this.opt.nightStart) {
-            this.time.nightStart = {
-                h: this.opt.nightStart.h || 0,
-                m: this.opt.nightStart.m || 0,
-                s: this.opt.nightStart.s || 0
-            };
-        }
-        if (this.opt.nightEnd) {
-            this.time.nightEnd = {
-                h: this.opt.nightEnd.h || 0,
-                m: this.opt.nightEnd.m || 0,
-                s: this.opt.nightEnd.s || 0
-            };
-        }
     }
 
     _initNightLight() {
@@ -258,10 +179,8 @@ class EnhancedNightLight extends Applet.TextIconApplet {
             }
             this.colorSettings = Gio.Settings.new(COLOR_SCHEMA);
             this.nightLightAvailable = true;
-            let id = this.colorSettings.connect('changed::night-light-enabled', () => {
-                this._onExternalEnabledChanged();
-            });
-            this._colorSignalIds.push(id);
+            this._colorSignalId = this.colorSettings.connect('changed::night-light-enabled',
+                () => this._onExternalEnabledChanged());
         } catch (e) {
             this.nightLightAvailable = false;
             this.colorSettings = null;
@@ -421,18 +340,8 @@ class EnhancedNightLight extends Applet.TextIconApplet {
                 this.opt.enabledNight = true;
                 this.opt.manualNightTime = true;
                 this.opt.nightTemp = temp;
-                this.time.nightStart = Schedule.fracToHMS(from);
-                this.time.nightEnd = Schedule.fracToHMS(to);
-                this.opt.nightStart = {
-                    h: this.time.nightStart.h,
-                    m: this.time.nightStart.m,
-                    s: this.time.nightStart.s
-                };
-                this.opt.nightEnd = {
-                    h: this.time.nightEnd.h,
-                    m: this.time.nightEnd.m,
-                    s: this.time.nightEnd.s
-                };
+                this.opt.nightStart = Schedule.fracToHMS(from);
+                this.opt.nightEnd = Schedule.fracToHMS(to);
             } else if (mode === 'auto') {
                 this.opt.enabledNight = true;
                 this.opt.manualNightTime = false;
@@ -442,7 +351,7 @@ class EnhancedNightLight extends Applet.TextIconApplet {
             if (Array.isArray(coords) && coords.length >= 2) {
                 let lat = Number(coords[0]);
                 let lon = Number(coords[1]);
-                if (isFinite(lat) && isFinite(lon) && Math.abs(lat) <= 90 && Math.abs(lon) <= 180) {
+                if (this._validLocation(lat, lon)) {
                     this.opt.locationLatitude = `${lat}`;
                     this.opt.locationLongitude = `${lon}`;
                 }
@@ -460,6 +369,11 @@ class EnhancedNightLight extends Applet.TextIconApplet {
         this.opt.enabled = enabled;
         if (this.enabledDay) this.enabledDay.setToggleState(enabled);
         this.doUpdate();
+    }
+
+    _validLocation(lat, lon) {
+        return isFinite(lat) && isFinite(lon) &&
+            Math.abs(lat) <= 90 && Math.abs(lon) <= 180;
     }
 
     _setColorBoolean(key, value) {
@@ -485,8 +399,7 @@ class EnhancedNightLight extends Applet.TextIconApplet {
         if (!this.colorSettings) return;
         let lat = parseFloat(this.opt.locationLatitude);
         let lon = parseFloat(this.opt.locationLongitude);
-        if (!isFinite(lat) || !isFinite(lon) || lat < -90 || lat > 90 || lon < -180 || lon > 180)
-            return;
+        if (!this._validLocation(lat, lon)) return;
         try {
             let current = this.colorSettings.get_value('night-light-last-coordinates').deep_unpack();
             if (!Array.isArray(current) ||
@@ -506,25 +419,20 @@ class EnhancedNightLight extends Applet.TextIconApplet {
 
     maybeUpdateLocationOnStartup() {
         if (!this.nightLightAvailable) return;
-        if (this.opt.locationRemote) {
-            this.updateLocationFromRemote(false);
-        } else {
-            this.syncCoordinates();
-        }
+        this.syncCoordinates();
+        if (this.opt.locationRemote) this.updateLocationFromRemote(false);
     }
 
     updateLocationFromRemote(notifyOnError) {
-        if (this._removed || typeof Util === 'undefined' || !Util.spawn_async) return;
+        if (this._removed) return;
         try {
             Util.spawn_async(['curl', '-sS', '--max-time', '10', GEOLOCATION_URL], (out) => {
                 if (this._removed) return;
                 try {
-                    let text = typeof out === 'string' ? out : QUtils.byte_array_to_string(out);
-                    let data = JSON.parse(text);
+                    let data = JSON.parse(QUtils.byte_array_to_string(out));
                     let lat = parseFloat(data.latitude);
                     let lon = parseFloat(data.longitude);
-                    if (!isFinite(lat) || !isFinite(lon) ||
-                        lat < -90 || lat > 90 || lon < -180 || lon > 180) {
+                    if (!this._validLocation(lat, lon)) {
                         throw new Error("Invalid coordinates");
                     }
                     this.opt.locationLatitude = `${lat}`;
@@ -558,12 +466,15 @@ class EnhancedNightLight extends Applet.TextIconApplet {
     }
 
     setIcon() {
-        if (this.opt.symbolicIcon) {
-            if (this.opt.enabled) this.set_applet_icon_symbolic_name(S_ICON_ON);
-            else this.set_applet_icon_symbolic_name(S_ICON_OFF);
+        const symbolic = !!this.opt.symbolicIcon;
+        const enabled = !!this.opt.enabled;
+        const key = `${symbolic}:${enabled}`;
+        if (this._iconKey === key) return;
+        this._iconKey = key;
+        if (symbolic) {
+            this.set_applet_icon_symbolic_name(enabled ? S_ICON_ON : S_ICON_OFF);
         } else {
-            if (this.opt.enabled) this.set_applet_icon_symbolic_path(this.metadata.path + ICON_ON);
-            else this.set_applet_icon_symbolic_path(this.metadata.path + ICON_OFF);
+            this.set_applet_icon_symbolic_path(this.metadata.path + (enabled ? ICON_ON : ICON_OFF));
         }
     }
 
@@ -753,6 +664,10 @@ class EnhancedNightLight extends Applet.TextIconApplet {
             this.nb_Slider.setValue(this.opt.nightBrightness);
             if (this.enabledLabel) this.enabledLabel.setToggleState(this.opt.iconLabel);
         }
+        this.doUpdate();
+    }
+
+    onLocationChanged() {
         this.syncCoordinates();
         this.doUpdate();
     }
@@ -789,7 +704,9 @@ class EnhancedNightLight extends Applet.TextIconApplet {
 
     updateLabelVisibility() {
         if (!this._applet_label) return;
-        this.hide_applet_label(!this.opt.iconLabel);
+        const hide = !this.opt.iconLabel;
+        if (this._applet_label.visible === !hide) return;
+        this.hide_applet_label(hide);
     }
 
     doUpdate() {
@@ -814,18 +731,22 @@ class EnhancedNightLight extends Applet.TextIconApplet {
         if (!this.opt.manualNightTime) {
             let lat = parseFloat(this.opt.locationLatitude);
             let lon = parseFloat(this.opt.locationLongitude);
-            let ss = Schedule.getSunriseSunset(new Date(), lat, lon);
-            if (ss) {
-                return {
+            let now = new Date();
+            let key = `${now.getFullYear()}-${now.getMonth()}-${now.getDate()}-${now.getTimezoneOffset()}-${lat}-${lon}`;
+            if (key !== this._sunKey) {
+                this._sunKey = key;
+                let ss = Schedule.getSunriseSunset(now, lat, lon);
+                this._sunTimes = ss ? {
                     start: Schedule.fracToHMS(ss.sunset),
                     end: Schedule.fracToHMS(ss.sunrise),
                     automatic: true
-                };
+                } : null;
             }
+            if (this._sunTimes) return this._sunTimes;
         }
         return {
-            start: this.time.nightStart,
-            end: this.time.nightEnd,
+            start: this.opt.nightStart,
+            end: this.opt.nightEnd,
             automatic: false
         };
     }
@@ -864,12 +785,11 @@ class EnhancedNightLight extends Applet.TextIconApplet {
                 transitionDuration: Number(this.opt.transitionDuration) || 0
             };
             target = Schedule.getTargetTemperature(new Date(), opts, times.start, times.end);
-            if (times.automatic) this.syncCoordinates();
         } else {
             target = { temperature: dayTemp, is_night: false, period: 'always', percent: 0 };
         }
 
-        const temp = Schedule.clampTemperature(target.temperature);
+        const temp = target.temperature;
         this.current_temp = temp;
         this.opt.period = target.period;
 
@@ -936,7 +856,10 @@ class EnhancedNightLight extends Applet.TextIconApplet {
             }
         }
 
-        this.set_applet_tooltip(tooltiptext);
+        if (this._tooltipText !== tooltiptext) {
+            this._tooltipText = tooltiptext;
+            this.set_applet_tooltip(tooltiptext);
+        }
 
         let labeltext = `${this.current_temp}k`;
         if (this.brightnessAvailable) {
@@ -946,7 +869,10 @@ class EnhancedNightLight extends Applet.TextIconApplet {
             }
             labeltext += ` - ${Math.round(brightness)}%`;
         }
-        this.set_applet_label(labeltext);
+        if (this._labelText !== labeltext) {
+            this._labelText = labeltext;
+            this.set_applet_label(labeltext);
+        }
         this.updateLabelVisibility();
     }
 
@@ -974,20 +900,17 @@ class EnhancedNightLight extends Applet.TextIconApplet {
         }
 
         if (Main.keybindingManager) {
-            Main.keybindingManager.removeHotKey(HOTKEY_TOGGLE);
-            Main.keybindingManager.removeHotKey(HOTKEY_BRIGHTNESS_UP);
-            Main.keybindingManager.removeHotKey(HOTKEY_BRIGHTNESS_DOWN);
-            Main.keybindingManager.removeHotKey(HOTKEY_TEMP_UP);
-            Main.keybindingManager.removeHotKey(HOTKEY_TEMP_DOWN);
+            for (let id of [HOTKEY_TOGGLE, HOTKEY_BRIGHTNESS_UP, HOTKEY_BRIGHTNESS_DOWN,
+                HOTKEY_TEMP_UP, HOTKEY_TEMP_DOWN]) {
+                Main.keybindingManager.removeHotKey(id);
+            }
         }
 
         if (this.colorSettings) {
-            for (let id of this._colorSignalIds) {
-                try {
-                    this.colorSettings.disconnect(id);
-                } catch (e) {}
+            if (this._colorSignalId) {
+                this.colorSettings.disconnect(this._colorSignalId);
+                this._colorSignalId = null;
             }
-            this._colorSignalIds = [];
             if (this.opt.enabled) {
                 try {
                     this.colorSettings.set_boolean('night-light-enabled', false);
